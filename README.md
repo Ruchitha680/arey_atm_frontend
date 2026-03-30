@@ -28,6 +28,7 @@
 - Added user model file.
 - Added BLoC authentication folder for authentication.
 - Implemented login and register screens.
+- Implemnted Main screen with login and register button.
 
 ## Installation and Setup 🛠
 
