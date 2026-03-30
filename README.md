@@ -24,7 +24,10 @@
 
 ## Features 🔐
 - **Cross-Platform**: Single codebase running on **Android**, **iOS** and **Web**.
-
+- Added authentication service file with integrating backend sql service.
+- Added user model file.
+- Added BLoC authentication folder for authentication.
+- Implemented login and register screens.
 
 ## Installation and Setup 🛠
 
