@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'services/authentication_service.dart';
 import 'bloc/authentication/authentication_bloc.dart';
-import 'screens/login_screen.dart';
+import 'screens/main_screen.dart';
 
 void main() {
   final authService = AuthService();
@@ -23,11 +23,8 @@ class AreyATMApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'AreyATM',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-        useMaterial3: true,
-      ),
-      home: LoginScreen(), 
+      theme: ThemeData(primarySwatch: Colors.blue, useMaterial3: true),
+      home: MainScreen(),
     );
   }
 }
