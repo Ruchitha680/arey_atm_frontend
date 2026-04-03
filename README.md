@@ -33,7 +33,8 @@
 - Implemented Main screen with login and register button.
 - Implemented home screen with reminders list.
 - Added reminder bloc with event,state and bloc logic file.
-
+- Added add reminder screen with adding of reminder feature.
+- Added date picker and time picker.
 
 ## Installation and Setup 🛠
 
