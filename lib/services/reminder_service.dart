@@ -1,0 +1,30 @@
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+import '../models/reminder_model.dart';
+
+class ReminderService {
+  final String nosqlUrl = "http://localhost:3003/reminders";
+
+  Future<List<ReminderModel>> getReminders(int userId) async {
+    try {
+      final response = await http.get(Uri.parse('$nosqlUrl/$userId'));
+      if (response.statusCode == 200) {
+        List data = jsonDecode(response.body);
+        return data.map((item) => ReminderModel.fromJson(item)).toList();
+      } else {
+        return [];
+      }
+    } catch (error) {
+      return [];
+    }
+  }
+
+  Future<bool> deleteReminder(String id) async {
+    try {
+      final response = await http.delete(Uri.parse('$nosqlUrl/$id'));
+      return response.statusCode == 200;
+    } catch (error) {
+      return false;
+    }
+  }
+}
