@@ -10,27 +10,38 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   AuthBloc(this.authService) : super(AuthInitial()) {
     on<Register>((event, emit) async {
       emit(AuthLoading());
-      final user = UserModel(
-        firstName: event.firstName,
-        lastName: event.lastName,
-        email: event.email,
-        password: event.password,
-        confirmPassword: event.confirmPassword,
-      );
-      final success = await authService.register(user);
-      if (success)
-        emit(AuthInitial());
-      else
-        emit(AuthError("Registration Failed. Email already exists."));
+      try {
+        final user = UserModel(
+          firstName: event.firstName,
+          lastName: event.lastName,
+          email: event.email,
+          password: event.password,
+          confirmPassword: event.confirmPassword,
+        );
+        final success = await authService.register(user);
+        if (success) {
+          emit(AuthInitial());
+        } else {
+          emit(AuthError("Email already exists."));
+        }
+      } catch (error) {
+        emit(AuthError("Could not connect to server."));
+      }
     });
 
     on<Login>((event, emit) async {
       emit(AuthLoading());
-      final userId = await authService.login(event.email, event.password);
-      if (userId != null) {
-        emit(AuthSuccess(userId));
-      } else {
-        emit(AuthError("Invalid Email or Password."));
+      try {
+        final loginData = await authService.login(event.email, event.password);
+        if (loginData != null) {
+          final int userId = loginData['userId'];
+          final String firstName = loginData['firstName'];
+          emit(AuthSuccess(userId, firstName));
+        } else {
+          emit(AuthError("Invalid Email or Password."));
+        }
+      } catch (error) {
+        emit(AuthError("Server is unreachable"));
       }
     });
   }
