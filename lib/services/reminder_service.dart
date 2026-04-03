@@ -27,4 +27,19 @@ class ReminderService {
       return false;
     }
   }
+
+  Future<bool> addReminder(ReminderModel reminder, int userId) async {
+    try {
+      final Map<String, dynamic> reminderData = reminder.toJson();
+      reminderData['userId'] = userId;
+      final response = await http.post(
+        Uri.parse(nosqlUrl),
+        headers: {"Content-Type": "application/json"},
+        body: jsonEncode(reminderData),
+      );
+      return response.statusCode == 201;
+    } catch (error) {
+      return false;
+    }
+  }
 }
