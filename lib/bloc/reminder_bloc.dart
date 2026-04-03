@@ -21,6 +21,19 @@ class ReminderBloc extends Bloc<ReminderEvent, ReminderState> {
       }
     });
 
+    on<AddReminder>((event, emit) async {
+      try {
+        final success = await service.addReminder(event.reminder, event.userId);        
+        if (success) {
+          add(LoadReminders(event.userId)); 
+        } else {
+          emit(ReminderError("Failed to save reminder"));
+        }
+      } catch (error) {
+        emit(ReminderError("Network Error: Backend unreachable"));
+      }
+    });
+
     on<DeleteReminder>((event, emit) async {
       try {
         final success = await service.deleteReminder(event.reminderId);
