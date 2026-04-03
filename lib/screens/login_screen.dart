@@ -4,6 +4,7 @@ import '../bloc/authentication/authentication_bloc.dart';
 import '../bloc/authentication/authentication_event.dart';
 import '../bloc/authentication/authentication_state.dart';
 import 'register_screen.dart';
+import 'home_screen.dart';
 
 class LoginScreen extends StatelessWidget {
   final TextEditingController emailController = TextEditingController();
@@ -66,10 +67,13 @@ class LoginScreen extends StatelessWidget {
                       BlocConsumer<AuthBloc, AuthState>(
                         listener: (context, state) {
                           if (state is AuthSuccess) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text("Login Success"),
-                                backgroundColor: Colors.green,
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => HomeScreen(
+                                  userId: state.userId,
+                                  firstName: state.firstName,
+                                ),
                               ),
                             );
                           } else if (state is AuthError) {
@@ -82,8 +86,9 @@ class LoginScreen extends StatelessWidget {
                           }
                         },
                         builder: (context, state) {
-                          if (state is AuthLoading)
+                          if (state is AuthLoading) {
                             return const CircularProgressIndicator();
+                          }
                           return SizedBox(
                             width: double.infinity,
                             height: 50,
