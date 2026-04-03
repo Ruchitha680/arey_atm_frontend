@@ -117,7 +117,7 @@ class HomeScreen extends StatelessWidget {
             ListTile(
               leading: const Icon(Icons.delete, color: Colors.red),
               title: const Text(
-                "Delete Reminder",
+                "Delete The Reminder",
                 style: TextStyle(
                   color: Colors.red,
                   fontWeight: FontWeight.bold,
