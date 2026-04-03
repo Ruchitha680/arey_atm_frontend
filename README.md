@@ -28,7 +28,12 @@
 - Added user model file.
 - Added BLoC authentication folder for authentication.
 - Implemented login and register screens.
-- Implemnted Main screen with login and register button.
+- Added register model.
+- Added register service file.
+- Implemented Main screen with login and register button.
+- Implemented home screen with reminders list.
+- Added reminder bloc with event,state and bloc logic file.
+
 
 ## Installation and Setup 🛠
 
