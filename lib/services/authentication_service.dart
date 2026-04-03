@@ -10,31 +10,25 @@ class AuthService {
       final response = await http.post(
         Uri.parse('$sqlUrl/register'),
         headers: {"Content-Type": "application/json"},
-        body: jsonEncode(user.toJson()), 
+        body: jsonEncode(user.toJson()),
       );
-
       return response.statusCode == 201;
     } catch (error) {
       return false;
     }
   }
 
-  Future<int?> login(String email, String password) async {
+  Future<Map<String, dynamic>?> login(String email, String password) async {
     try {
       final response = await http.post(
         Uri.parse('$sqlUrl/login'),
         headers: {"Content-Type": "application/json"},
-        body: jsonEncode({
-          "email": email,
-          "password": password,
-        }),
+        body: jsonEncode({"email": email.trim(), "password": password.trim()}),
       );
-
       if (response.statusCode == 200) {
-        final Map<String, dynamic> data = jsonDecode(response.body);
-        return data['userId']; 
+        return jsonDecode(response.body);
       }
-      return null; 
+      return null;
     } catch (error) {
       return null;
     }
