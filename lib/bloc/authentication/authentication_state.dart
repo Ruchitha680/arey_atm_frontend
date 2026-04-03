@@ -6,7 +6,8 @@ class AuthLoading extends AuthState {}
 
 class AuthSuccess extends AuthState {
   final int userId;
-  AuthSuccess(this.userId);
+  final String firstName;
+  AuthSuccess(this.userId, this.firstName);
 }
 
 class AuthError extends AuthState {
