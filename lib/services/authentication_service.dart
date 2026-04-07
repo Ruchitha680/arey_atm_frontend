@@ -3,7 +3,7 @@ import 'package:http/http.dart' as http;
 import '../models/user_model.dart';
 
 class AuthService {
-  final String sqlUrl = "http://localhost:4005/users";
+  final String sqlUrl = "http://localhost:4004/users";
 
   Future<bool> register(UserModel user) async {
     try {

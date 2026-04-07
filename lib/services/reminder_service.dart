@@ -3,7 +3,7 @@ import 'package:http/http.dart' as http;
 import '../models/reminder_model.dart';
 
 class ReminderService {
-  final String nosqlUrl = "http://localhost:3003/reminders";
+  final String nosqlUrl = "http://localhost:4005/reminders";
 
   Future<List<ReminderModel>> getReminders(int userId) async {
     try {
