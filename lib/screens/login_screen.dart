@@ -105,7 +105,7 @@ class LoginScreen extends StatelessWidget {
                                 ),
                               ),
                               onPressed: () {
-                                context.read<AuthBloc>().add(
+                              context.read<AuthBloc>().add(
                                   Login(
                                     emailController.text,
                                     passwordController.text,
