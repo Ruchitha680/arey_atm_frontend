@@ -5,7 +5,7 @@ import 'authentication_event.dart';
 import 'authentication_state.dart';
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
-  final AuthService authService;
+  AuthService authService = AuthService();
 
   AuthBloc(this.authService) : super(AuthInitial()) {
     on<Register>((event, emit) async {
@@ -32,11 +32,11 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<Login>((event, emit) async {
       emit(AuthLoading());
       try {
-        final loginData = await authService.login(event.email, event.password);
+        var loginData = await authService.login(event.email, event.password);
         if (loginData != null) {
-          final int userId = loginData['userId'];
-          final String firstName = loginData['firstName'];
-          emit(AuthSuccess(userId, firstName));
+          var userId = loginData['userId'];
+          var fullName = loginData['fullName'];
+          emit(AuthSuccess(userId, fullName));
         } else {
           emit(AuthError("Invalid Email or Password."));
         }
