@@ -30,7 +30,7 @@ class AuthService {
       }
       return null;
     } catch (error) {
-      return null;
+      throw Exception("Error while login");
     }
   }
 }
