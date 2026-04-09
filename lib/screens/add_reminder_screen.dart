@@ -95,13 +95,15 @@ class _AddReminderScreenState extends State<AddReminderScreen> {
                     initialValue: _selectedInterval,
                     decoration: const InputDecoration(
                       labelText: "Repeat Interval",
+                      border: OutlineInputBorder(),
                     ),
                     items:
                         [
+                              "Every 1 minute",
+                              "Every 5 minutes",
                               "Every 1 hour",
                               "Every 2 hours",
                               "Daily",
-                              "Weekly",
                               "Every Monday",
                               "Every Tuesday",
                             ]
