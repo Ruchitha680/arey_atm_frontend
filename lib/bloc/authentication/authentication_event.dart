@@ -16,3 +16,4 @@ class Login extends AuthEvent {
   final String password;
   Login(this.email, this.password);
 }
+class Logout extends AuthEvent {} 
