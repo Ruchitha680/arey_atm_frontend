@@ -35,6 +35,9 @@
 - Added reminder bloc with event,state and bloc logic file.
 - Added add reminder screen with adding of reminder feature.
 - Added date picker and time picker.
+- Added notification feature with repeated and one time notifications.
+- Implemented local storage for user persistence using shared preferences.
+
 
 ## Installation and Setup 🛠
 
