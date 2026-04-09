@@ -1,20 +1,34 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 import '../models/reminder_model.dart';
 
 class ReminderService {
   final String nosqlUrl = "http://localhost:4005/reminders";
 
   Future<List<ReminderModel>> getReminders(int userId) async {
+    final prefs = await SharedPreferences.getInstance();
+    
     try {
-      final response = await http.get(Uri.parse('$nosqlUrl/$userId'));
+      final response = await http.get(Uri.parse('$nosqlUrl/$userId'));     
       if (response.statusCode == 200) {
         List data = jsonDecode(response.body);
+        await prefs.setString('cached_reminders', jsonEncode(data));        
         return data.map((item) => ReminderModel.fromJson(item)).toList();
       } else {
+        String? cachedData = prefs.getString('cached_reminders');
+        if (cachedData != null) {
+          List data = jsonDecode(cachedData);
+          return data.map((item) => ReminderModel.fromJson(item)).toList();
+        }
         return [];
       }
     } catch (error) {
+      String? cachedData = prefs.getString('cached_reminders');
+      if (cachedData != null) {
+        List data = jsonDecode(cachedData);
+        return data.map((item) => ReminderModel.fromJson(item)).toList();
+      }
       return [];
     }
   }
@@ -28,18 +42,21 @@ class ReminderService {
     }
   }
 
-  Future<bool> addReminder(ReminderModel reminder, int userId) async {
+  Future<ReminderModel?> addReminder(ReminderModel reminder, int userId) async {
     try {
       final Map<String, dynamic> reminderData = reminder.toJson();
-      reminderData['userId'] = userId;
+      reminderData['userId'] = userId;      
       final response = await http.post(
         Uri.parse(nosqlUrl),
         headers: {"Content-Type": "application/json"},
         body: jsonEncode(reminderData),
       );
-      return response.statusCode == 201;
+      if (response.statusCode == 201) {
+        return ReminderModel.fromJson(jsonDecode(response.body));
+      }
+      return null;
     } catch (error) {
-      return false;
+      return null;
     }
   }
 }
