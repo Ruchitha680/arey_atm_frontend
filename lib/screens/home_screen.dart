@@ -3,7 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../bloc/reminder_bloc.dart';
 import '../bloc/reminder_event.dart';
 import '../bloc/reminder_state.dart';
+import '../services/authentication_service.dart';
 import 'add_reminder_screen.dart';
+import 'main_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   final int userId;
@@ -24,6 +26,19 @@ class HomeScreen extends StatelessWidget {
         backgroundColor: const Color.fromARGB(255, 117, 33, 243),
         foregroundColor: Colors.white,
         centerTitle: true,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () async {
+            await AuthService().logout();
+            if (context.mounted) {
+              Navigator.pushAndRemoveUntil(
+                context,
+                MaterialPageRoute(builder: (context) => const MainScreen()),
+                (route) => false,
+              );
+            }
+          },
+        ),
       ),
       body: BlocBuilder<ReminderBloc, ReminderState>(
         builder: (context, state) {
@@ -67,6 +82,7 @@ class HomeScreen extends StatelessWidget {
                       task.taskName,
                       style: const TextStyle(
                         fontWeight: FontWeight.bold,
+                        fontFamily: "georgia",
                         fontSize: 18,
                       ),
                     ),
@@ -74,7 +90,7 @@ class HomeScreen extends StatelessWidget {
                       padding: const EdgeInsets.only(top: 8.0),
                       child: Text(
                         "Type: ${task.isRepeatable ? 'Repeatable' : 'One-time'}\n"
-                        "Time: ${task.isRepeatable ? task.repeatInterval : task.dateTime.toString().split(' ')[0]}",
+                        "Time: ${task.isRepeatable ? task.repeatInterval : task.dateTime?.toLocal().toString().substring(0, 16)}",
                         style: const TextStyle(fontSize: 14),
                       ),
                     ),
