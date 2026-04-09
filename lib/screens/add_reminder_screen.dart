@@ -100,7 +100,6 @@ class _AddReminderScreenState extends State<AddReminderScreen> {
                     items:
                         [
                               "Every 1 minute",
-                              "Every 5 minutes",
                               "Every 1 hour",
                               "Every 2 hours",
                               "Daily",
