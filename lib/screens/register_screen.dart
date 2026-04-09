@@ -58,6 +58,7 @@ class RegisterScreen extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 28,
                       fontWeight: FontWeight.bold,
+                      fontFamily: "georgia",
                       color: Color.fromARGB(255, 117, 33, 243),
                     ),
                   ),
@@ -120,39 +121,51 @@ class RegisterScreen extends StatelessWidget {
                           SizedBox(
                             width: double.infinity,
                             height: 50,
-                            child: ElevatedButton(
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color.fromARGB(
-                                  255,
-                                  117,
-                                  33,
-                                  243,
-                                ),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                              ),
-                              onPressed: () {
-                                if (_formKey.currentState!.validate()) {
-                                  context.read<AuthBloc>().add(
-                                    Register(
-                                      firstName.text,
-                                      lastName.text,
-                                      email.text,
-                                      password.text,
-                                      confirmPassword.text,
+                            child: BlocBuilder<AuthBloc, AuthState>(
+                              builder: (context, state) {
+                                if (state is AuthLoading) {
+                                  return const Center(
+                                    child: CircularProgressIndicator(
+                                      color: Color.fromARGB(255, 117, 33, 243),
                                     ),
                                   );
                                 }
+                                return ElevatedButton(
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: const Color.fromARGB(
+                                      255,
+                                      117,
+                                      33,
+                                      243,
+                                    ),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                  ),
+                                  onPressed: () {
+                                    if (_formKey.currentState!.validate()) {
+                                      context.read<AuthBloc>().add(
+                                        Register(
+                                          firstName.text,
+                                          lastName.text,
+                                          email.text,
+                                          password.text,
+                                          confirmPassword.text,
+                                        ),
+                                      );
+                                    }
+                                  },
+                                  child: const Text(
+                                    "Register",
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.bold,
+                                      fontFamily: "georgia",
+                                    ),
+                                  ),
+                                );
                               },
-                              child: const Text(
-                                "Register",
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
                             ),
                           ),
                         ],
@@ -166,6 +179,7 @@ class RegisterScreen extends StatelessWidget {
                       "Already have an account? Login",
                       style: TextStyle(
                         color: Color.fromARGB(255, 117, 33, 243),
+                        fontFamily: "georgia",
                       ),
                     ),
                   ),
