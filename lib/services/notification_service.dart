@@ -98,7 +98,6 @@ class NotificationService {
 
   RepeatInterval _mapToRepeatInterval(String? value) {
     switch (value) {
-      case 'Every 5 minutes':
       case 'Every 1 minute':
         return RepeatInterval.everyMinute;
       case 'Every 2 hours':
