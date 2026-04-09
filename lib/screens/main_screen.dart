@@ -44,7 +44,7 @@ class MainScreen extends StatelessWidget {
                 },
                 child: const Text(
                   "Login",
-                  style: TextStyle(color: Colors.white, fontSize: 18),
+                  style: TextStyle(color: Colors.white, fontSize: 18,fontFamily: "georgia"),
                 ),
               ),
             ),
@@ -69,7 +69,7 @@ class MainScreen extends StatelessWidget {
                 },
                 child: const Text(
                   "Register",
-                  style: TextStyle(color: Colors.white, fontSize: 18),
+                  style: TextStyle(color: Colors.white, fontSize: 18,fontFamily: "georgia"),
                 ),
               ),
             ),
