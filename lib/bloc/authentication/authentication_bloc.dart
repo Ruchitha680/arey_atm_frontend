@@ -3,9 +3,11 @@ import '../../services/authentication_service.dart';
 import '../../models/user_model.dart';
 import 'authentication_event.dart';
 import 'authentication_state.dart';
+import '../../services/notification_service.dart';
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   AuthService authService = AuthService();
+  final NotificationService _notificationService = NotificationService(); 
 
   AuthBloc(this.authService) : super(AuthInitial()) {
     on<Register>((event, emit) async {
@@ -43,6 +45,10 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       } catch (error) {
         emit(AuthError("Server is unreachable"));
       }
+    });
+    on<Logout>((event, emit) async {
+      await _notificationService.cancelAll();
+      emit(AuthInitial());
     });
   }
 }
