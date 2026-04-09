@@ -87,7 +87,11 @@ class LoginScreen extends StatelessWidget {
                         },
                         builder: (context, state) {
                           if (state is AuthLoading) {
-                            return const CircularProgressIndicator();
+                            return const Center(
+                              child: CircularProgressIndicator(
+                                color: Color.fromARGB(255, 117, 33, 243),
+                              ),
+                            );
                           }
                           return SizedBox(
                             width: double.infinity,
@@ -105,7 +109,7 @@ class LoginScreen extends StatelessWidget {
                                 ),
                               ),
                               onPressed: () {
-                              context.read<AuthBloc>().add(
+                                context.read<AuthBloc>().add(
                                   Login(
                                     emailController.text,
                                     passwordController.text,
