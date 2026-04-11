@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models/reminder_model.dart';
 
 class ReminderService {
-  final String nosqlUrl = "http://localhost:4005/reminders";
+  final String nosqlUrl = "http://localhost:4004/reminders";
 
   Future<List<ReminderModel>> getReminders(int userId) async {
     final prefs = await SharedPreferences.getInstance();
